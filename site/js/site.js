@@ -56,20 +56,4 @@
   } else {
     els.forEach(function (el) { el.classList.add('is-in'); });
   }
-
-  /* ----- libro de registro: cada fila se abre con su texto ----- */
-  Array.prototype.forEach.call(document.querySelectorAll('.ledger__row'), function (row, n) {
-    var b = row.querySelector('[data-toggle]');
-    if (!b) return;
-    var more = row.querySelector('.ledger__more');
-    if (more) { more.id = 'ledger-more-' + n; b.setAttribute('aria-controls', more.id); }
-    b.addEventListener('click', function () {
-      var open = !row.classList.contains('is-open');
-      Array.prototype.forEach.call(document.querySelectorAll('.ledger__row'), function (r) {
-        r.classList.remove('is-open');
-        var rb = r.querySelector('[data-toggle]'); if (rb) rb.setAttribute('aria-expanded', 'false');
-      });
-      if (open) { row.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
-    });
-  });
 })();

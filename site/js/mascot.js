@@ -224,7 +224,7 @@
   }, { passive: true });
   if (window.ResizeObserver) new ResizeObserver(reflow).observe(document.querySelector('main'));
   document.addEventListener('toggle', reflow, true);
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-toggle], summary')) setTimeout(reflow, 60); });
+  document.addEventListener('click', function (e) { if (e.target.closest('summary')) setTimeout(reflow, 60); });
   document.addEventListener('visibilitychange', function () {
     bot.classList.toggle('is-paused', document.hidden);
     if (!document.hidden) tick();
